@@ -17,6 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -111,10 +112,12 @@ export function TopBar({ title, subtitle }: { title: string; subtitle?: string }
             <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-red-400" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-80">
-            <DropdownMenuLabel className="flex items-center justify-between">
-              <span>Active Alerts</span>
-              <Badge className="bg-red-500/20 text-red-400 border-0 text-[10px]">3 critical</Badge>
-            </DropdownMenuLabel>
+            <DropdownMenuGroup>
+              <DropdownMenuLabel className="flex items-center justify-between">
+                <span>Active Alerts</span>
+                <Badge className="bg-red-500/20 text-red-400 border-0 text-[10px]">3 critical</Badge>
+              </DropdownMenuLabel>
+            </DropdownMenuGroup>
             <DropdownMenuSeparator />
             {[
               { icon: "🔴", msg: "xn-prod-gamma-001: version skew detected", time: "8m ago" },
@@ -153,7 +156,9 @@ export function TopBar({ title, subtitle }: { title: string; subtitle?: string }
             <ChevronDown className="w-3 h-3" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Select Region Scope</DropdownMenuLabel>
+            <DropdownMenuGroup>
+              <DropdownMenuLabel>Select Region Scope</DropdownMenuLabel>
+            </DropdownMenuGroup>
             <DropdownMenuSeparator />
             {["ALL-REGIONS", "us-prime-1", "eu-core-2", "ap-relay-3", "us-shadow-4", "eu-bastion-5", "ap-nexus-6"].map((r) => (
               <DropdownMenuItem key={r} className="font-mono text-xs">{r}</DropdownMenuItem>
